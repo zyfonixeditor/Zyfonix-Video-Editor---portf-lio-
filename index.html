@@ -448,6 +448,13 @@ section{position:relative;padding:140px 0}
 .soon-who span{flex:1}
 .soon-tag{position:absolute;top:22px;right:22px;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);color:#d8d8e0}
 .soon-note{margin-top:26px;text-align:center;font-family:var(--f-mono);font-size:13px;color:var(--muted);display:flex;justify-content:center;align-items:center;gap:10px}
+/* skutočná recenzia v mriežke vedľa kariet „ČOSKORO“ */
+.rcard{display:flex;flex-direction:column;border-style:solid}
+.rcard::after{display:none}
+.rstars{color:#fff;font-size:15px;letter-spacing:4px;margin-bottom:16px}
+.rcard blockquote{font-family:var(--f-head);font-weight:600;font-size:18px;line-height:1.4;letter-spacing:-.01em}
+.rcard .who{margin-top:auto;padding:22px 0 0;border:0;background:none;border-radius:0}
+.rcard .who img{width:40px;height:40px}
 .soon-note i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:blink 1.6s steps(1) infinite}
 
 /* ---------- faq ---------- */
@@ -823,10 +830,14 @@ footer{position:relative;padding:44px 0 50px;border-top:1px solid var(--line);ma
           <div><b>Skyf <em>✓ OVERENÁ SPOLUPRÁCA</em></b><span><span data-subs="skyf">132K+</span> odberateľov · YouTube</span></div>
         </figcaption>
       </figure>
-      <div class="soon" aria-hidden="true">
-        <div class="soon-card" data-reveal><span class="soon-tag">ČOSKORO</span><div class="soon-stars"><i></i><i></i><i></i><i></i><i></i></div><div class="soon-line" style="width:92%"></div><div class="soon-line" style="width:78%"></div><div class="soon-line" style="width:54%"></div><div class="soon-who"><i></i><span><div class="soon-line" style="width:60%;margin-bottom:8px"></div><div class="soon-line" style="width:40%;margin:0"></div></span></div></div>
-        <div class="soon-card" data-reveal><span class="soon-tag">ČOSKORO</span><div class="soon-stars"><i></i><i></i><i></i><i></i><i></i></div><div class="soon-line" style="width:92%"></div><div class="soon-line" style="width:78%"></div><div class="soon-line" style="width:54%"></div><div class="soon-who"><i></i><span><div class="soon-line" style="width:60%;margin-bottom:8px"></div><div class="soon-line" style="width:40%;margin:0"></div></span></div></div>
-        <div class="soon-card" data-reveal><span class="soon-tag">ČOSKORO</span><div class="soon-stars"><i></i><i></i><i></i><i></i><i></i></div><div class="soon-line" style="width:92%"></div><div class="soon-line" style="width:78%"></div><div class="soon-line" style="width:54%"></div><div class="soon-who"><i></i><span><div class="soon-line" style="width:60%;margin-bottom:8px"></div><div class="soon-line" style="width:40%;margin:0"></div></span></div></div>
+      <div class="soon">
+        <figure class="soon-card rcard" data-reveal>
+          <div class="rstars" aria-label="5 z 5 hviezdičiek">★★★★★</div>
+          <blockquote>„Po pár úpravách se hned naladil na styl, který jsem chtěl. Je velmi spolehlivý a edit je kvalitní. Jsem velmi spokojený.“</blockquote>
+          <figcaption class="who"><img src="assets/avatars/shrnuto.jpg" alt="" width="40" height="40" loading="lazy"><div><b>Shrnuto <em>✓ OVERENÁ SPOLUPRÁCA</em></b><span><span data-subs="shrnuto">22,1K+</span> odberateľov · YouTube</span></div></figcaption>
+        </figure>
+        <div class="soon-card" data-reveal aria-hidden="true"><span class="soon-tag">ČOSKORO</span><div class="soon-stars"><i></i><i></i><i></i><i></i><i></i></div><div class="soon-line" style="width:92%"></div><div class="soon-line" style="width:78%"></div><div class="soon-line" style="width:54%"></div><div class="soon-who"><i></i><span><div class="soon-line" style="width:60%;margin-bottom:8px"></div><div class="soon-line" style="width:40%;margin:0"></div></span></div></div>
+        <div class="soon-card" data-reveal aria-hidden="true"><span class="soon-tag">ČOSKORO</span><div class="soon-stars"><i></i><i></i><i></i><i></i><i></i></div><div class="soon-line" style="width:92%"></div><div class="soon-line" style="width:78%"></div><div class="soon-line" style="width:54%"></div><div class="soon-who"><i></i><span><div class="soon-line" style="width:60%;margin-bottom:8px"></div><div class="soon-line" style="width:40%;margin:0"></div></span></div></div>
       </div>
       <p class="soon-note" data-reveal="txt"><i></i>Ďalšie recenzie od klientov sú na ceste – čoskoro pribudnú</p>
     </div>
