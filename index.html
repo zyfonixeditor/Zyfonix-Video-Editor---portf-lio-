@@ -637,17 +637,35 @@ footer{position:relative;padding:44px 0 50px;border-top:1px solid var(--line);ma
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .pk-info.in .pack-total{animation:mShine 1.8s cubic-bezier(.65,0,.35,1) .9s both}
 .pack-total-lbl{font-family:var(--f-mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.pack-apps{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
-.pack-apps span{padding:7px 13px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-size:13px;color:#e4e4ea}
+.pk-compat{display:grid;gap:10px;margin:28px 0 14px}
+.pk-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pk-lbl{min-width:96px;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.ap{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 8px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-size:13px;color:#e4e4ea}
+.ap i{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;font:700 10px/1 var(--f-head);font-style:normal}
+.ap .pr{background:#00005b;color:#9999ff;box-shadow:inset 0 0 0 1px #9999ff}
+.ap .ae{background:#00005b;color:#d291ff;box-shadow:inset 0 0 0 1px #d291ff}
+.ap.any{padding-left:13px;color:var(--muted)}
+/* upozornenie: presety len pre Premiere Pro a After Effects */
+.pk-warn{position:relative;display:flex;gap:14px;align-items:flex-start;margin:0 0 26px;padding:14px 16px;border-radius:16px;text-align:left;
+  border:1px solid rgba(255,184,0,.32);background:linear-gradient(100deg,rgba(255,184,0,.1),rgba(255,184,0,.02) 70%)}
+.pk-warn>i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:800 15px/1 var(--f-head);font-style:normal;color:#111;background:#ffb800;box-shadow:0 0 0 4px rgba(255,184,0,.16),0 0 18px rgba(255,184,0,.45);animation:warnPulse 2.6s ease-in-out infinite}
+@keyframes warnPulse{50%{box-shadow:0 0 0 7px rgba(255,184,0,.06),0 0 26px rgba(255,184,0,.6)}}
+.pk-warn p{font-size:13.5px;line-height:1.55;color:#c9c9d2}
+.pk-warn b{color:#fff;font-weight:600}
 .pack-list{list-style:none;display:grid;gap:12px;margin-bottom:30px;color:#d8d8e0;font-size:15.5px}
 .pack-list li{display:flex;gap:12px;align-items:flex-start}
 .pack-list li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
 .pack-buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
-.pack-price{display:flex;align-items:baseline;gap:8px}
+.pk-buy{position:relative;padding:22px 22px 18px;border-radius:22px;border:1px solid var(--line2);overflow:hidden;isolation:isolate;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(47,140,255,.16),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}
+.pk-buy::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
+.pack-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
 .pack-price b{font-family:var(--f-display);font-weight:900;font-size:44px;line-height:1;color:#fff}
 .pack-price span{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
-.pack-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.pack-note{display:block;margin-top:14px;font-size:13px;color:var(--dim)}
+.pack-price em{margin-left:auto;padding:5px 10px;border-radius:999px;font:500 11.5px/1 var(--f-mono);font-style:normal;letter-spacing:.06em;color:#cfe3ff;background:rgba(47,140,255,.14);border:1px solid rgba(47,140,255,.35)}
+.pack-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.pack-cta .btn{flex:1 1 auto;justify-content:center}
+.pack-note{display:block;margin-top:14px;font-size:12.5px;color:var(--dim)}
 /* kategórie */
 .pack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .pk{position:relative;display:flex;flex-direction:column;min-height:0;padding:24px 22px 26px;border-radius:22px;border:1px solid var(--line);overflow:hidden;isolation:isolate;
@@ -656,15 +674,19 @@ footer{position:relative;padding:44px 0 50px;border-top:1px solid var(--line);ma
 .pk::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(380px circle at var(--gx,50%) var(--gy,0%),rgba(47,140,255,.16),transparent 45%);opacity:0;transition:opacity .4s}
 .pk:hover{border-color:var(--line2);box-shadow:0 30px 60px -34px rgba(47,140,255,.6)}
 .pk:hover::after{opacity:1}
+.pk::before{content:"";position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,rgba(120,180,255,.9),transparent);opacity:0;transform:scaleX(.3);transition:opacity .45s,transform .7s var(--ease)}
+.pk:hover::before{opacity:1;transform:none}
+.pk-only{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:12px;padding:5px 10px 5px 6px;border-radius:999px;font:500 10.5px/1 var(--f-mono);letter-spacing:.02em;white-space:nowrap;color:#ffd166;background:rgba(255,184,0,.1);border:1px solid rgba(255,184,0,.3)}
+.pk-only i{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;font:800 10px/1 var(--f-head);font-style:normal;color:#111;background:#ffb800}
 .pk-n{position:absolute;top:22px;right:22px;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;color:var(--dim)}
 .pk .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#e8e8ee;
   background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:color .35s,background .35s,box-shadow .35s,transform .6s var(--ease)}
 .pk .ic svg{width:22px;height:22px}
 .pk:hover .ic{color:#fff;background:linear-gradient(145deg,rgba(47,140,255,.55),rgba(47,140,255,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 30px -8px rgba(47,140,255,.7);transform:translateZ(0) scale(1.06)}
-.pk b{display:block;margin-top:26px;font-family:var(--f-display);font-weight:800;font-size:28px;line-height:1.1;white-space:nowrap}
+.pk b{display:block;align-self:flex-start;margin-top:26px;font-family:var(--f-display);font-weight:800;font-size:28px;line-height:1.1;white-space:nowrap;background:linear-gradient(180deg,#fff 30%,#9d9daa);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pk h3{font-family:var(--f-head);font-weight:700;font-size:17px;margin:6px 0 4px}
 .pk p{color:var(--muted);font-size:13.5px;line-height:1.5}
-@media (max-width:1020px){.pk-top{grid-template-columns:1fr;gap:10px}.pk-info{text-align:center}.pk-info .pack-rec{margin-inline:auto}.pack-apps,.pack-buy,.pack-cta{justify-content:center}.pack-list{max-width:520px;margin-inline:auto;text-align:left}.pack-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1020px){.pk-top{grid-template-columns:1fr;gap:10px}.pk-info{text-align:center}.pk-info .pack-rec{margin-inline:auto}.pk-row,.pack-cta{justify-content:center}.pk-lbl{min-width:0;flex-basis:100%}.pk-buy{max-width:560px;margin-inline:auto}.pk-warn{max-width:560px;margin-inline:auto}.pack-price{justify-content:center}.pack-price em{margin-left:0}.pack-list{max-width:520px;margin-inline:auto;text-align:left}.pack-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.pk-stage{height:430px}.pk-box{--w:230px;--h:300px;--d:54px}.bx-logo{font-size:34px}.bx-sub{font-size:13px}.pk-floor{width:280px}.pk-chip{font-size:10.5px;padding:7px 11px}.pk-chip.c1,.pk-chip.c2{top:1%}.pk-chip.c3,.pk-chip.c4{bottom:1%}.pk-chip.c1,.pk-chip.c3{left:0}.pk-chip.c2,.pk-chip.c4{right:0}.pk{min-height:200px;padding:20px 16px}.pk b{font-size:22px;margin-top:20px}.pk-n{top:18px;right:16px}.pack-cta .btn{flex:1 1 100%;justify-content:center}}
 
 /* ---------- responzivita ---------- */
@@ -937,19 +959,25 @@ footer{position:relative;padding:44px 0 50px;border-top:1px solid var(--line);ma
           <span class="pack-rec"><i></i>EDITING PACK 1.0 · AKTUÁLNY</span>
           <div class="pack-total" data-count>4&nbsp;770+</div>
           <div class="pack-total-lbl">súborov v 8 kategóriách</div>
-          <div class="pack-apps" aria-label="Podporované programy"><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>CapCut</span></div>
+          <div class="pk-compat" aria-label="Podporované programy">
+            <div class="pk-row"><span class="pk-lbl">Presety</span><span class="ap"><i class="pr">Pr</i>Premiere Pro</span><span class="ap"><i class="ae">Ae</i>After Effects</span></div>
+            <div class="pk-row"><span class="pk-lbl">Ostatné</span><span class="ap any">Hudba, SFX, grafika, fonty · v každom programe</span></div>
+          </div>
+          <div class="pk-warn" role="note"><i aria-hidden="true">!</i><p><b>Presety, Motion Titles a šablóna projektu fungujú len v Premiere Pro a After Effects.</b> V DaVinci Resolve ani v CapCut ich neotvoríš. Hudbu, zvuky, prechody, grafiku, pozadia, fonty a LUT-ky (.cube) použiješ v akomkoľvek programe.</p></div>
           <ul class="pack-list">
             <li>Presety pod menom „Zyfonix“ – v Premiere ich nájdeš jedným vyhľadaním</li>
             <li>Šablóna projektu pre YouTube 16:9 a Shorts 9:16</li>
             <li>PDF návod v každej kategórii – čo je kde a ako to použiť</li>
             <li>Hudba a fonty rozdelené podľa copyrightu a licencie</li>
           </ul>
-          <div class="pack-price"><b>5 €</b><span>/ mesiac</span></div>
+          <div class="pk-buy">
+          <div class="pack-price"><b>5 €</b><span>/ mesiac</span><em>alebo 42 € ročne</em></div>
           <div class="pack-cta">
             <a href="https://herohero.co/zyfonixeditor" target="_blank" rel="noopener" class="btn btn-primary" data-magnet><span class="lbl"><span>Získať pack na HeroHero ↗</span><span>Získať pack na HeroHero ↗</span></span></a>
             <a href="editing-pack/" target="_blank" rel="noopener" class="btn btn-ghost" data-magnet><span class="lbl"><span>Pozri ukážky presetov →</span><span>Pozri ukážky presetov →</span></span></a>
           </div>
           <span class="pack-note">Predplatné na HeroHero · link na stiahnutie dostaneš hneď po predplatení</span>
+          </div>
         </div>
       </div>
       <div class="pack-grid">
@@ -959,7 +987,7 @@ footer{position:relative;padding:44px 0 50px;border-top:1px solid var(--line);ma
           <article class="pk" data-reveal="flip"><span class="pk-n">04</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="11" height="12" rx="2.5"/><path d="M10 6h8.5A2.5 2.5 0 0 1 21 8.5v7a2.5 2.5 0 0 1-2.5 2.5H10"/><path d="M14 9.5l2.5 2.5-2.5 2.5"/></svg></span><b data-count>217</b><h3>Prechody</h3><p>Light leaks, film burns, glitch &amp; CRT, záblesky</p></article>
           <article class="pk" data-reveal="flip"><span class="pk-n">05</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><path d="M7.5 13.5L12 20.5H3z"/><path d="M14 17h6M17 14v6"/></svg></span><b data-count>1 288</b><h3>Grafické assety</h3><p>Šípky, rámy, logá, 3D ikony, mapy, symboly</p></article>
           <article class="pk" data-reveal="flip"><span class="pk-n">06</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg></span><b data-count>86</b><h3>Pozadia</h3><p>16:9 pre YouTube, 9:16 pre Shorts a loopy</p></article>
-          <article class="pk" data-reveal="flip"><span class="pk-n">07</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></svg></span><b data-count>1 790+</b><h3>Presety</h3><p>Premiere a After Effects, 407 Motion Titles, 10 LUT-iek</p></article>
+          <article class="pk" data-reveal="flip"><span class="pk-n">07</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></svg></span><b data-count>1 790+</b><h3>Presety</h3><p>Premiere a After Effects, 407 Motion Titles, 10 LUT-iek</p><span class="pk-only"><i aria-hidden="true">!</i>Len Premiere / After Effects</span></article>
           <article class="pk" data-reveal="flip"><span class="pk-n">08</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19L8 5l5 14M5 14.5h6"/><circle cx="17.5" cy="15.5" r="3"/><path d="M20.5 12v7"/></svg></span><b data-count>1 224</b><h3>Fonty</h3><p>Prehľadne rozdelené podľa licencie</p></article>
       </div>
     </div>
