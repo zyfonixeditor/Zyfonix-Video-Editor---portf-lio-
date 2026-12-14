@@ -585,6 +585,38 @@ footer{position:relative;padding:44px 0 50px;border-top:1px solid var(--line);ma
 .modal-close:hover{background:rgba(255,255,255,.2)}
 .modal-close svg{width:18px;height:18px}
 
+/* ---------- editing pack ---------- */
+.pack{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:22px;align-items:stretch}
+.pack-main{position:relative;display:flex;flex-direction:column;padding:40px;border-radius:28px;border:1px solid var(--line2);overflow:hidden;isolation:isolate;
+  background:radial-gradient(120% 80% at 0% 0%,rgba(47,140,255,.18),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
+.pack-main::after{content:"";position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,59,59,.16),transparent 65%)}
+.pack-rec{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:7px 13px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.35);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;color:#d8d8e0}
+.pack-rec i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.2s steps(1) infinite}
+.pack-total{margin:30px 0 4px;font-family:var(--f-display);font-weight:900;font-size:clamp(54px,6vw,86px);line-height:1;background:linear-gradient(180deg,#fff 10%,#8a8a96);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pack-total-lbl{font-family:var(--f-mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pack-apps{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.pack-apps span{padding:7px 13px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-size:13px;color:#e4e4ea}
+.pack-list{list-style:none;display:grid;gap:11px;margin-bottom:34px;color:#d8d8e0;font-size:15.5px}
+.pack-list li{display:flex;gap:11px;align-items:flex-start}
+.pack-list li::before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:7px;font-size:12px;font-weight:700;color:#000;background:#fff}
+.pack-cta{display:grid;gap:12px}
+.pack-price{margin-top:auto;margin-bottom:18px;display:flex;align-items:baseline;gap:8px}
+.pack-price b{font-family:var(--f-display);font-weight:900;font-size:40px;line-height:1;color:#fff}
+.pack-price span{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.pack-cta .btn{justify-content:center}
+.pack-note{font-size:13px;color:var(--dim);text-align:center}
+.pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pk{position:relative;padding:24px 22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:border-color .4s,transform .6s var(--ease),box-shadow .4s}
+.pk:hover{border-color:var(--line2);transform:translateY(-4px);box-shadow:0 26px 60px -30px rgba(47,140,255,.55)}
+.pk .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;font-size:21px;line-height:1;margin-bottom:16px;
+  background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.pk b{display:block;font-family:var(--f-display);font-weight:800;font-size:26px;line-height:1.1}
+.pk h3{font-family:var(--f-head);font-weight:700;font-size:17px;margin:6px 0 4px}
+.pk p{color:var(--muted);font-size:13.5px;line-height:1.5}
+@media (max-width:1020px){.pack{grid-template-columns:1fr}.pack-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.pack-grid{grid-template-columns:repeat(2,1fr)}.pk:last-child{grid-column:span 2}}
+@media (max-width:640px){.pack-main{padding:30px 24px}.pk{padding:20px 16px}.pk b{font-size:22px}}
+
 /* ---------- responzivita ---------- */
 @media (max-width:1100px){.clients{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:1020px){
@@ -675,6 +707,7 @@ footer{position:relative;padding:44px 0 50px;border-top:1px solid var(--line);ma
     <a href="#portfolio">Portfólio</a>
     <a href="#proces">Proces</a>
     <a href="#sluzby">Služby</a>
+    <a href="#editing-pack">Editing Pack</a>
     <a href="#recenzie">Recenzie</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -686,8 +719,9 @@ footer{position:relative;padding:44px 0 50px;border-top:1px solid var(--line);ma
   <a href="#portfolio"><small>02</small>Portfólio</a>
   <a href="#proces"><small>03</small>Proces</a>
   <a href="#sluzby"><small>04</small>Služby</a>
-  <a href="#faq"><small>05</small>FAQ</a>
-  <a href="#kontakt"><small>06</small>Kontakt</a>
+  <a href="#editing-pack"><small>05</small>Editing Pack</a>
+  <a href="#faq"><small>06</small>FAQ</a>
+  <a href="#kontakt"><small>07</small>Kontakt</a>
 </div>
 
 <main id="top">
@@ -820,6 +854,48 @@ footer{position:relative;padding:44px 0 50px;border-top:1px solid var(--line);ma
         <article class="svc" data-reveal="swing"><div class="top"><span class="ic" aria-hidden="true">🎨</span><span class="n">02</span></div><h3>Color Grading</h3><p>Profesionálna farebná korekcia pre filmový alebo špecifický vizuálny look vašich videí, ktorý odlíši vašu tvorbu od konkurencie.</p><div class="out">→ Prémiový a konzistentný vizuál</div></article>
         <article class="svc" data-reveal="swing"><div class="top"><span class="ic" aria-hidden="true">✨</span><span class="n">03</span></div><h3>Transitions &amp; Efekty</h3><p>Plynulé prechody, dynamické titulky, sound design a vizuálne efekty, ktoré dodajú videu profesionálny spád a energiu.</p><div class="out">→ Žiadne nudné či hluché pasáže</div></article>
         <article class="svc" data-reveal="swing"><div class="top"><span class="ic" aria-hidden="true">🤝</span><span class="n">04</span></div><h3>Spolupráca s influencermi</h3><p>Dlhodobá spolupráca na obsahu s pochopením potrieb algoritmov a publika. Ušetrím ti desiatky hodín pri zachovaní tvojho podpisu.</p><div class="out">→ Viac času na točenie a nové nápady</div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITING PACK -->
+  <section id="editing-pack" data-sec="EDITING PACK">
+    <div class="wrap">
+      <div class="sec-head center">
+        <div class="eyebrow" data-reveal="txt">Pre editorov</div>
+        <h2 class="h2" data-reveal="txt">Zyfonix Editing Pack</h2>
+        <p class="lead" data-reveal="txt">Všetko, čo sám používam pri strihu, v jednom balíku. Hudba, zvuky, prechody, presety aj fonty – prehľadne zoradené a pripravené na použitie.</p>
+      </div>
+      <div class="pack">
+        <div class="pack-main" data-reveal>
+          <span class="pack-rec"><i></i>EDITING PACK 1.0</span>
+          <div class="pack-total">4 870+</div>
+          <div class="pack-total-lbl">súborov v 9 kategóriách</div>
+          <div class="pack-apps" aria-label="Podporované programy"><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>CapCut</span></div>
+          <ul class="pack-list">
+            <li>Presety pod menom „Zyfonix“ – v Premiere ich nájdeš jedným vyhľadaním</li>
+            <li>Šablóna projektu pre YouTube 16:9 a Shorts 9:16</li>
+            <li>PDF návod s postupom importu a mojimi export nastaveniami</li>
+            <li>Hudba a fonty rozdelené podľa copyrightu a licencie</li>
+          </ul>
+          <div class="pack-price"><b>5 €</b><span>/ mesiac</span></div>
+          <div class="pack-cta">
+            <a href="https://herohero.co/zyfonixeditor" target="_blank" rel="noopener" class="btn btn-primary" data-magnet><span class="lbl"><span>Získať pack na HeroHero ↗</span><span>Získať pack na HeroHero ↗</span></span></a>
+            <a href="editing-pack/" target="_blank" rel="noopener" class="btn btn-ghost" data-magnet><span class="lbl"><span>Pozri ukážky presetov →</span><span>Pozri ukážky presetov →</span></span></a>
+            <span class="pack-note">Predplatné na HeroHero · pack dostaneš hneď po prihlásení</span>
+          </div>
+        </div>
+        <div class="pack-grid">
+          <article class="pk" data-reveal="flip"><span class="ic" aria-hidden="true">🎵</span><b>239</b><h3>Hudba</h3><p>126 skladieb bez copyrightu, zoradené podľa nálady</p></article>
+          <article class="pk" data-reveal="flip"><span class="ic" aria-hidden="true">🔊</span><b>858</b><h3>Zvukové efekty</h3><p>Whoosh, riser, hit, glitch, meme a ďalšie</p></article>
+          <article class="pk" data-reveal="flip"><span class="ic" aria-hidden="true">🟩</span><b>325</b><h3>Animácie & green screeny</h3><p>42 green screenov a 283 animovaných emoji</p></article>
+          <article class="pk" data-reveal="flip"><span class="ic" aria-hidden="true">🎞️</span><b>217</b><h3>Prechody</h3><p>Light leaks, film burns, glitch & CRT, záblesky</p></article>
+          <article class="pk" data-reveal="flip"><span class="ic" aria-hidden="true">🧩</span><b>1 280+</b><h3>Grafické assety</h3><p>Šípky, rámy, grafy, logá, 3D ikony, mapy</p></article>
+          <article class="pk" data-reveal="flip"><span class="ic" aria-hidden="true">🌌</span><b>86</b><h3>Pozadia</h3><p>16:9 pre YouTube, 9:16 pre Shorts a loopy</p></article>
+          <article class="pk" data-reveal="flip"><span class="ic" aria-hidden="true">✨</span><b>105</b><h3>Footage & VFX</h3><p>HUD, particles, peniaze, textúry, dym</p></article>
+          <article class="pk" data-reveal="flip"><span class="ic" aria-hidden="true">⚙️</span><b>1 790+</b><h3>Presety</h3><p>Premiere, 407 Motion Titles, After Effects, 10 LUT</p></article>
+          <article class="pk" data-reveal="flip"><span class="ic" aria-hidden="true">🔤</span><b>1 224</b><h3>Fonty</h3><p>Prehľadne rozdelené podľa licencie</p></article>
+        </div>
       </div>
     </div>
   </section>
