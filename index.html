@@ -992,6 +992,7 @@ footer{position:relative;padding:44px 0 50px;border-top:1px solid var(--line);ma
       <a class="soc" data-social="youtube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4.2"/><path d="M10 9.1v5.8l5-2.9z" fill="currentColor" stroke="none"/></svg></a>
       <a class="soc" data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a>
       <a class="soc" data-social="tiktok" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.2 3.5v10.9a3.9 3.9 0 1 1-3.9-3.9"/><path d="M14.2 3.5c.5 2.7 2.4 4.5 5.1 4.7"/></svg></a>
+      <a class="soc" data-social="herohero" target="_blank" rel="noopener" aria-label="HeroHero – Editing Pack" title="HeroHero – Editing Pack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5v17"/><path d="M7 12.6c0-2.4 1.9-4.3 4.3-4.3h.4c2.4 0 4.3 1.9 4.3 4.3v7.9"/></svg></a>
     </nav>
   </div>
 </footer>
@@ -1016,7 +1017,7 @@ footer{position:relative;padding:44px 0 50px;border-top:1px solid var(--line);ma
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
   // tvoje sociálne siete v pätičke – stačí sem vložiť odkazy
-  const SOCIAL = { youtube: 'https://www.youtube.com/@zyfonix_editor', instagram: 'https://www.instagram.com/zyfonix_editor/', tiktok: 'https://www.tiktok.com/@zyfonix_editor' };
+  const SOCIAL = { youtube: 'https://www.youtube.com/@zyfonix_editor', instagram: 'https://www.instagram.com/zyfonix_editor/', tiktok: 'https://www.tiktok.com/@zyfonix_editor', herohero: 'https://herohero.co/zyfonixeditor' };
   document.querySelectorAll('[data-social]').forEach(a => { const u = SOCIAL[a.dataset.social]; if (u) a.href = u; else a.hidden = true; });
 
   // ---------- dáta: klienti a videá (zoradené podľa odberateľov) ----------
