@@ -981,6 +981,26 @@ body{background:linear-gradient(180deg,#0b1a36 0%,#0a1730 40%,#081327 100%) fixe
   .qa button{padding:20px;font-size:17px}
   .qa .a p{padding:0 20px 20px}
 }
+/* ---------- WebGL 3D vlna z bodiek (pozadie) ---------- */
+.wave3d{position:absolute;inset:0;width:100%;height:100%;opacity:.9;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 100%);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 100%)}
+
+/* ---------- 3D prekrížené pásky medzi sekciami ---------- */
+.tapes{position:relative;height:clamp(190px,22vw,280px);overflow:hidden;perspective:900px;pointer-events:none;margin:-40px 0}
+.tape{position:absolute;left:-8%;width:116%;top:50%;padding:14px 0;white-space:nowrap;transform-style:preserve-3d;
+  transform:translate3d(0,-50%,0) rotateZ(var(--rz)) rotateX(var(--rx)) skewX(var(--sk,0deg))}
+.tape.t1{--rz:-4deg;--rx:14deg;z-index:2;background:linear-gradient(90deg,#2f6bff,#4d8dff 45%,#8b6cff);
+  box-shadow:0 24px 60px -18px rgba(47,107,255,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.tape.t2{--rz:3.5deg;--rx:-12deg;z-index:1;background:rgba(10,23,48,.82);border-block:1px solid rgba(156,192,255,.28);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tape-in{display:inline-flex;will-change:transform}
+.tape-in span{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,3.4vw,46px);line-height:1;letter-spacing:.02em;text-transform:uppercase;padding-right:.9em}
+.tape.t1 span{color:#fff}
+.tape.t2 span{color:transparent;-webkit-text-stroke:1.2px rgba(190,212,255,.75)}
+.tape span b{display:inline-block;width:.42em;height:.42em;margin-right:.9em;vertical-align:.18em;border-radius:50%;background:currentColor}
+.tape.t2 span b{background:#9cc0ff}
+@media (max-width:760px){.tape.t1{--rz:-7deg}.tape.t2{--rz:6deg}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}
   html{scroll-behavior:auto}
@@ -993,7 +1013,7 @@ body{background:linear-gradient(180deg,#0b1a36 0%,#0a1730 40%,#081327 100%) fixe
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="aur a1"></div><div class="bg-grid"></div><div class="bg-spot" id="spot"></div></div>
+<div class="bg" aria-hidden="true"><div class="aur a1"></div><div class="bg-grid"></div><canvas class="wave3d" id="wave3d"></canvas><div class="bg-spot" id="spot"></div></div>
 
 
 <div class="timeline" aria-hidden="true"><div class="ticks"></div><div class="fill" id="tlFill"></div><div class="head" id="tlHead"></div></div>
@@ -1125,6 +1145,11 @@ body{background:linear-gradient(180deg,#0b1a36 0%,#0a1730 40%,#081327 100%) fixe
   </section>
 
   <!-- PROCES -->
+  <div class="tapes" aria-hidden="true">
+    <div class="tape t2"><div class="tape-in"><span><b></b>Sound design</span><span><b></b>Titulky</span><span><b></b>Motion grafika</span><span><b></b>TikTok</span><span><b></b>Reels</span><span><b></b>Shorts</span><span><b></b>YouTube</span><span><b></b>Video editor</span><span><b></b>Sound design</span><span><b></b>Titulky</span><span><b></b>Motion grafika</span><span><b></b>TikTok</span><span><b></b>Reels</span><span><b></b>Shorts</span><span><b></b>YouTube</span><span><b></b>Video editor</span></div></div>
+    <div class="tape t1"><div class="tape-in"><span><b></b>Video editor</span><span><b></b>YouTube</span><span><b></b>Shorts</span><span><b></b>Reels</span><span><b></b>TikTok</span><span><b></b>Motion grafika</span><span><b></b>Titulky</span><span><b></b>Sound design</span><span><b></b>Video editor</span><span><b></b>YouTube</span><span><b></b>Shorts</span><span><b></b>Reels</span><span><b></b>TikTok</span><span><b></b>Motion grafika</span><span><b></b>Titulky</span><span><b></b>Sound design</span></div></div>
+  </div>
+
   <section class="process" id="proces" data-sec="PROCES">
     <div class="wrap">
       <div class="sec-head center">
@@ -2012,5 +2037,84 @@ body{background:linear-gradient(180deg,#0b1a36 0%,#0a1730 40%,#081327 100%) fixe
 })();
 </script>
 
+<script>
+/* WebGL 3D vlna zo svetelných bodiek: reaguje na myš a scroll, bez knižníc */
+(() => {
+  const cv = document.getElementById('wave3d'); if (!cv) return;
+  const gl = cv.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
+  if (!gl) { cv.remove(); return; }
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = innerWidth < 760, NX = small ? 90 : 170, NZ = small ? 52 : 92;
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `
+    attribute vec2 p; uniform float t, asp, sc, dpr; uniform vec2 m; varying float vD, vH;
+    void main(){
+      float X = p.x * 7.5, Z = p.y * 15.0;
+      float y = sin(X*.55 + t*.6 + sc*1.6)*.34 + sin(Z*.42 - t*.8)*.44 + sin((X+Z)*.3 + t*.35)*.28;
+      vec3 w = vec3(X, y - 1.5, Z + 1.3);
+      float yw = m.x*.14, pt = -.04 + m.y*.07 + sc*.1;
+      w.xz = vec2(w.x*cos(yw) - w.z*sin(yw), w.x*sin(yw) + w.z*cos(yw));
+      w.yz = vec2(w.y*cos(pt) - w.z*sin(pt), w.y*sin(pt) + w.z*cos(pt));
+      gl_Position = vec4(w.x*1.45/asp, w.y*1.45, 0., w.z);
+      gl_PointSize = clamp(11./w.z, 1., 7.) * dpr;
+      vD = p.y; vH = y;
+    }`));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `
+    precision mediump float; varying float vD, vH;
+    void main(){
+      float d = length(gl_PointCoord - .5); if (d > .5) discard;
+      vec3 c = mix(vec3(.33,.6,1.), vec3(.74,.6,1.), vD) + vH*.18;
+      gl_FragColor = vec4(c, smoothstep(.5, .0, d) * mix(.95, .1, vD) * smoothstep(0., .06, vD));
+    }`));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return; }
+  gl.useProgram(pr);
+  const pts = new Float32Array(NX * NZ * 2); let k = 0;
+  for (let z = 0; z < NZ; z++) for (let x = 0; x < NX; x++) { pts[k++] = x / (NX - 1) * 2 - 1; pts[k++] = z / (NZ - 1); }
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, pts, gl.STATIC_DRAW);
+  const aP = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n), uT = U('t'), uA = U('asp'), uS = U('sc'), uD = U('dpr'), uM = U('m');
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+  const dpr = Math.min(devicePixelRatio || 1, 1.5);
+  const size = () => { cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); gl.viewport(0, 0, cv.width, cv.height); };
+  let mx = 0, my = 0, tx = 0, ty = 0, sc = 0;
+  addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  const draw = now => {
+    mx += (tx - mx) * .04; my += (ty - my) * .04;
+    sc += (Math.min(scrollY / innerHeight, 1.5) - sc) * .08;
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(uT, RM ? 0 : now / 1000); gl.uniform1f(uA, cv.width / cv.height); gl.uniform1f(uS, sc);
+    gl.uniform1f(uD, dpr); gl.uniform2f(uM, mx, my);
+    gl.drawArrays(gl.POINTS, 0, NX * NZ);
+  };
+  const loop = now => { draw(now); requestAnimationFrame(loop); };
+  size(); addEventListener('resize', () => { size(); if (RM) draw(0); });
+  if (RM) draw(0); else requestAnimationFrame(loop);
+})();
+
+/* 3D pásky: bežia stále, scroll ich zrýchli a nakloní */
+(() => {
+  const box = document.querySelector('.tapes'); if (!box) return;
+  const tapes = [...box.querySelectorAll('.tape')], ins = tapes.map(t => t.querySelector('.tape-in'));
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let on = false, last = scrollY, vel = 0, off = 0, prev = 0;
+  const loop = now => {
+    if (!on) return;
+    const dt = prev ? Math.min(50, now - prev) : 16; prev = now;
+    vel += (scrollY - last - vel) * .12; last = scrollY;
+    off += dt * .045 + Math.abs(vel) * .9;
+    const sk = Math.max(-10, Math.min(10, vel * .35));
+    ins.forEach((el, i) => {
+      const half = el.scrollWidth / 2, x = off % half;
+      el.style.transform = `translate3d(${i ? -x : x - half}px,0,0)`;
+      tapes[i].style.setProperty('--sk', (i ? -sk : sk) + 'deg');
+    });
+    requestAnimationFrame(loop);
+  };
+  if (RM) { ins.forEach(el => el.style.transform = 'translate3d(-25%,0,0)'); return; }
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { prev = 0; last = scrollY; requestAnimationFrame(loop); } }).observe(box);
+})();
+</script>
 </body>
 </html>
